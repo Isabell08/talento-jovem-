@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentoJovem | Portal de Gestão de Talentos - RH</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #080A18; display: flex; justify-content: center;
+            align-items: center; flex-direction: column; z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        .loading-ring {
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 5px solid transparent; border-top-color: #FF69B4;
+            animation: spin 1.5s linear infinite;
+            box-shadow: 0 0 15px #FF69B4, 0 0 5px #8A2BE2;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loader-text { color: #8A2BE2; font-family: 'Poppins', sans-serif; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loading-ring"></div>
+        <div class="loader-text">Carregando Portal Universal de Talentos...</div>
+    </div>
+    
+    <div id="app-container" class="app-container hidden">
+
+        <nav id="sidebar">
+            <div class="logo">TalentoJovem</div>
+            <div id="user-profile-sidebar">
+                <div id="user-avatar-placeholder">RH</div>
+                <span id="user-name-sidebar">RH/Gestor</span>
+            </div>
+            
+            <ul id="main-nav-list">
+                <li data-screen="home" class="nav-item active">Dashboard</li>
+                <li data-screen="profile" class="nav-item">Meu Perfil</li>
+                <li data-screen="trilha" class="nav-item">Minha Trilha Demo</li>
+                <li data-screen="talents" class="nav-item">Talentos (LinkedIn)</li>
+                <li data-screen="messages" class="nav-item">Mensagens (RH)</li>
+            </ul>
+            
+            <button class="icon-button theme-toggle" id="theme-toggle-sidebar" title="Alternar Tema">Modo Glow</button>
+        </nav>
+
+        <div id="main-content-wrapper">
+            
+            <header id="header">
+                <button id="menu-toggle" class="icon-button mobile-only">☰</button>
+                <span class="header-title">Portal de Gestão (RH)</span>
+                
+                <div id="header-actions">
+                    <div id="user-info-header">
+                        <span id="user-name-header">RH/Gestor</span>
+                        <div id="user-avatar-placeholder-header">RH</div>
+                    </div>
+                </div>
+            </header>
+
+            <main id="screen-view">
+                </main>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
